@@ -7,7 +7,7 @@ $localeLabel = $locale === 'cs' ? 'CZ' : 'EN';
 ?>
 <!doctype html>
 <html lang="<?= htmlspecialchars($locale, ENT_QUOTES, 'UTF-8') ?>">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= htmlspecialchars($text('title', 'ROBO — Přihlášení'), ENT_QUOTES, 'UTF-8') ?></title><link rel="icon" type="image/svg+xml" href="/robo/assets/favicon.svg?v=0.5.3"><link rel="stylesheet" href="/robo/assets/app.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= htmlspecialchars($text('title', 'ROBO — Přihlášení'), ENT_QUOTES, 'UTF-8') ?></title><link rel="icon" type="image/svg+xml" href="/robo/assets/favicon.svg?v=0.5.3"><link rel="stylesheet" href="/robo/assets/app-v062.css?v=0.6.2"></head>
 <body class="login-page" data-l10n-password-show="<?= htmlspecialchars($text('show_password', 'Zobrazit heslo'), ENT_QUOTES, 'UTF-8') ?>" data-l10n-password-hide="<?= htmlspecialchars($text('hide_password', 'Skrýt heslo'), ENT_QUOTES, 'UTF-8') ?>">
   <main class="login-card">
     <h1>ROBO <small><?= htmlspecialchars($year ?? '', ENT_QUOTES, 'UTF-8') ?> <?= $localeLabel ?></small></h1>

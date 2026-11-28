@@ -18,7 +18,7 @@ final class LayoutRoleTest
         self::assert(str_contains($admin, '<nav class="nav-row" aria-label="Hlavní navigace">'), 'Administrator must receive the visible navigation bar.');
         self::assert(substr_count($admin, 'class="nav-link"') === 5, 'Administrator must receive all five navigation buttons.');
         self::assert(str_contains($admin, 'data-layout-version="0.6.0"'), 'Authenticated pages must expose the current compact layout version.');
-        self::assert(str_contains($admin, '/robo/assets/app.css?v='), 'Static assets must be cache-busted after an update.');
+        self::assert(str_contains($admin, '/robo/assets/app-v062.css?v='), 'The updated stylesheet must use a fresh URL.');
         self::assert(!str_contains($admin, 'Týmů 16'), 'System page must not show work counters.');
         self::assert(str_contains($admin, 'Opravdu se chcete odhlásit?'), 'Logout must require confirmation.');
         self::assert(str_contains($html, 'data-completed-count'), 'Work pages must expose completed-work counters.');

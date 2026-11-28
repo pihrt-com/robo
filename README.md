@@ -69,7 +69,7 @@ Správa systému obsahuje obrazovku Bezpečnost a audit s počty neúspěšných
 
 ## Vývoj
 
-Dne 18. 11. 2026 byla v pracovním stromu GitHubu `C:\Users\marti\OneDrive\Dokumenty\GitHub\robo` doplněna volba času pro API Playoff, opakované zobrazení šifrovaně uloženého API klíče, čitelný čas jeho vytvoření a reset ID při vymazání auditního logu.
+Dne 28. 11. 2026 bylo v pracovním stromu `C:\GitHub\robo` upraveno rozložení pro tablet a počítač. Technická kontrola, obě dráhy a celkové pořadí přizpůsobují sloupce šířce obrazovky. Přihlášení a správa systému zabírají méně místa. Prohlížeč po aktualizaci dostane novou adresu CSS.
 
 ## Historie verzí
 

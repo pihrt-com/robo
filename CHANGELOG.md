@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.2 - 2026-11-28
+
+- Technická kontrola, obě dráhy a obě tabulky celkového pořadí využívají dostupnou šířku a přizpůsobují sloupce bez vodorovného posouvání uvnitř rámečku.
+- Přihlášení má menší formulář a správa systému na tabletu kompaktnější tlačítka, karty a okraje.
+- Veřejné pořadí zalamuje dlouhé názvy škol a jména soutěžících uvnitř tabulky.
+- Stránky mají novou adresu CSS. Aktualizace současně nahrazuje původní soubor CSS, na který mohou ještě odkazovat starší šablony.
+
 ## 0.6.1 - 2026-11-18
 
 ### Added

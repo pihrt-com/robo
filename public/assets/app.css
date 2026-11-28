@@ -41,7 +41,7 @@ button { border-radius: var(--radius); font-weight: 800; cursor: pointer; }
 .filter-row select { min-width: 17rem; }
 .page-preview-link { color: var(--green); font-weight: 800; }
 .page-preview-link:hover { color: var(--orange); }
-.app-main { width: min(1780px, 100%); margin: 0 auto; padding: clamp(.55rem, 1.4vw, 1.5rem) clamp(.85rem, 1.8vw, 2rem) clamp(.85rem, 1.8vw, 2rem); }
+.app-main { width: 100%; margin: 0 auto; padding: clamp(.45rem, 1vw, 1rem); }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.35rem; padding: .45rem .9rem; border: var(--line); border-radius: var(--radius); color: var(--ink); background: #eff3e8; font-size: .82rem; line-height: 1.1; font-weight: 800; text-transform: uppercase; text-decoration: none; }
 .button:hover { filter: brightness(.92); }
@@ -78,6 +78,16 @@ button { border-radius: var(--radius); font-weight: 800; cursor: pointer; }
 .data-table th, .data-table td { padding: .3rem .4rem; border: 1px dashed #555; text-align: center; vertical-align: middle; }
 .data-table th { background: var(--header); font-size: .82rem; }
 .data-table td:first-child, .data-table th:first-child { font-weight: 800; }
+[data-page="technical"] .data-table,
+[data-page="race"] .data-table,
+[data-page="standings"] .data-table { min-width: 0; overflow-wrap: anywhere; }
+[data-page="race"] .data-table { table-layout: fixed; }
+[data-page="race"] thead tr:first-child th:nth-child(1) { width: 6%; }
+[data-page="race"] thead tr:first-child th:nth-child(2) { width: 39%; }
+[data-page="race"] thead tr:first-child th:nth-child(3) { width: 39%; }
+[data-page="race"] thead tr:first-child th:nth-child(n+4) { width: 8%; }
+[data-page="race"] td > button { width: 100%; min-width: 0; min-height: 2.25rem; padding-inline: 0; }
+.display-page .data-table { overflow-wrap: anywhere; }
 .row-complete { background: #fff6d4; }
 .sort-button { width: 100%; border: 0; background: transparent; text-align: inherit; font: inherit; font-weight: inherit; }
 .team-button { width: 100%; min-width: 2.3rem; border: 0; background: transparent; font-weight: 800; font-size: 1.15rem; }
@@ -224,4 +234,38 @@ dialog::backdrop { background: rgba(0,0,0,.55); }
   .page-title { grid-column: 2; grid-row: 1; padding: 0; font-size: 1rem; text-align: right; }
   .nav-row { gap: .3rem; padding: .15rem .5rem .25rem; }
   .nav-link { min-width: 112px; padding: .35rem .5rem; font-size: .76rem; }
+}
+
+/* Tablet layout also applies when a high-density screen reports a desktop-like width. */
+@media (max-width: 1350px) {
+  :is([data-page="technical"], [data-page="race"], [data-page="standings"], .admin-grid) { padding: .45rem 0; }
+  :is([data-page="technical"], [data-page="race"], [data-page="standings"]) .data-table :is(th, td) { padding: .18rem clamp(.08rem, .4vw, .35rem); }
+  [data-page="race"] .team-button { font-size: clamp(.72rem, 1.45vw, 1rem); }
+  [data-page="race"] :is(.completion, .check-action) { font-size: 1.45rem; }
+  [data-page="technical"] .note-button { max-width: 100%; padding-inline: .3rem; }
+  .standings-actions { margin-block: .35rem .65rem; }
+  .admin-grid { gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-grid .settings-link { min-height: 2.6rem; padding: .4rem .55rem; font-size: .9rem; }
+  .admin-grid .settings-list { gap: .45rem; padding-bottom: .65rem; }
+  .admin-grid .action-card { padding: .65rem; margin-bottom: .65rem; }
+  .admin-grid .action-card h2 { color: var(--ink); font-size: 1rem; }
+  .admin-grid .form-actions { margin-top: .7rem; gap: .45rem; }
+  .admin-grid :is(input, code) { max-width: 100%; overflow-wrap: anywhere; }
+  .nav-row { flex-wrap: wrap; justify-content: center; }
+  .nav-link { min-width: 0; padding-inline: clamp(.45rem, 2vw, 1.25rem); }
+}
+
+.login-page[data-l10n-password-show] .login-card,
+.login-page:has(.login-public-link) .login-card { width: min(24rem, 100%); padding: 1rem 1.25rem; }
+.login-page:has(.login-public-link) .login-card h1 { margin: 0 0 .4rem; font-size: 1.45rem; }
+.login-page:has(.login-public-link) .login-card h2 { margin: 0 0 .75rem; font-size: 1.08rem; }
+.login-page:has(.login-public-link) .login-card > p { margin: .65rem 0 0; }
+
+@media (max-width: 760px) {
+  .admin-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  [data-page="race"] .data-table th { font-size: .68rem; }
+  [data-page="race"] .data-table td { padding-inline: 0; }
 }

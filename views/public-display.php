@@ -1,7 +1,61 @@
 <?php
-$labels = $labels ?? [];
-$text = static fn (string $key, string $fallback): string => (string) ($labels[$key] ?? $fallback);
-$replace = static fn (string $value, string $year): string => str_replace('{year}', $year, $value);
+use Robo\Domain\PageTextCatalog;
+
+$locale = ($locale ?? '') === 'en' ? 'en' : 'cs';
 $year = (string) ($year ?? '');
+$defaults = [];
+foreach (PageTextCatalog::entries() as $entry) {
+    if ($entry['page_key'] === 'public') {
+        $defaults[$entry['text_key']] = $entry['text_'.$locale];
+    }
+}
+$labels = array_replace($defaults, $labels ?? []);
+$escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+$publicDisplay = $publicDisplay ?? ['mode' => 'list', 'seconds' => 4];
 ?>
-<!doctype html><html lang="<?= htmlspecialchars($locale ?? 'cs',ENT_QUOTES,'UTF-8') ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= htmlspecialchars($replace($text('title', 'ROBO {year} — Průběžné pořadí'), $year), ENT_QUOTES, 'UTF-8') ?></title><link rel="icon" type="image/svg+xml" href="/robo/assets/favicon.svg?v=0.5.3"><link rel="stylesheet" href="/robo/assets/app-v062.css?v=0.6.2"></head><body class="display-page" data-endpoint="/robo/api/standings" data-refresh-ms="10000"><header class="public-header"><span class="current-clock"><strong data-current-date>--.--.----</strong><strong data-current-time>--:--:--</strong></span><a class="brand" href="/robo/public">ROBO <?= htmlspecialchars($year, ENT_QUOTES, 'UTF-8') ?> <?= strtoupper(htmlspecialchars($locale ?? 'cs', ENT_QUOTES, 'UTF-8')) ?></a><a class="button button-small button-neutral" href="/robo/login"><?= htmlspecialchars($text('login', 'Přihlášení'), ENT_QUOTES, 'UTF-8') ?></a></header><main><div class="data-table-wrap"><table class="data-table"><thead><tr><th><?= htmlspecialchars($text('rank', 'Pořadí'), ENT_QUOTES, 'UTF-8') ?></th><th><?= htmlspecialchars($text('team', 'Tým'), ENT_QUOTES, 'UTF-8') ?></th><th><?= htmlspecialchars($text('school', 'Škola'), ENT_QUOTES, 'UTF-8') ?></th><th><?= htmlspecialchars($text('contestants', 'Soutěžící'), ENT_QUOTES, 'UTF-8') ?></th><th><?= htmlspecialchars($text('best_time', 'Nejlepší čas'), ENT_QUOTES, 'UTF-8') ?></th></tr></thead><tbody><?php foreach($rows as $row): ?><tr><td class="display-rank"><?= (int)($row['rank'] ?? 0) ?: '—' ?></td><td><?= (int)$row['number'] ?></td><td><?= htmlspecialchars((string)($row['school'] ?? ''),ENT_QUOTES,'UTF-8') ?></td><td><?= htmlspecialchars((string)($row['members'] ?? ''),ENT_QUOTES,'UTF-8') ?></td><td><?= !empty($row['total_time']) ? (int)$row['total_time'].' ms' : '—' ?></td></tr><?php endforeach; ?></tbody></table></div></main><script src="/robo/assets/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="<?= $locale ?>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><?= $escape(str_replace('{year}', $year, $labels['title'])) ?></title>
+  <link rel="icon" type="image/svg+xml" href="/robo/assets/favicon.svg?v=0.5.3">
+  <link rel="stylesheet" href="/robo/assets/app-v063.css?v=0.6.3">
+</head>
+<body class="display-page" data-endpoint="/robo/api/standings" data-refresh-ms="10000"
+  <?php if (!empty($publicDisplayEnabled)): ?>data-public-pagination<?php endif; ?>
+  data-display-mode="<?= $escape($publicDisplay['mode']) ?>" data-display-seconds="<?= (int) $publicDisplay['seconds'] ?>">
+  <header class="public-header">
+    <span class="current-clock"><strong data-current-date>--.--.----</strong><strong data-current-time>--:--:--</strong></span>
+    <a class="brand" href="/robo/public">ROBO <?= $escape($year) ?> <?= strtoupper($locale) ?></a>
+    <a class="button button-small button-neutral" href="/robo/login"><?= $escape($labels['login']) ?></a>
+    <div class="public-page-status" data-public-status hidden>
+      <strong data-public-page data-template="<?= $escape($labels['page_number']) ?>"></strong>
+      <span data-public-countdown data-template="<?= $escape($labels['page_countdown']) ?>"></span>
+    </div>
+  </header>
+  <main>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <?php foreach (['rank', 'team', 'school', 'contestants', 'best_time'] as $key): ?>
+          <th scope="col"><?= $escape($labels[$key]) ?></th>
+          <?php endforeach; ?>
+        </tr></thead>
+        <tbody>
+          <?php foreach ($rows as $row): ?>
+          <tr>
+            <td class="display-rank"><?= (int) ($row['rank'] ?? 0) ?: '—' ?></td>
+            <td><?= (int) $row['number'] ?></td>
+            <td><?= $escape((string) ($row['school'] ?? '')) ?></td>
+            <td><?= $escape((string) ($row['members'] ?? '')) ?></td>
+            <td><?= !empty($row['total_time']) ? (int) $row['total_time'].' ms' : '—' ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="/robo/assets/app-v063.js?v=0.6.3" defer></script>
+</body>
+</html>

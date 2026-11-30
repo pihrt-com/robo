@@ -182,6 +182,19 @@ button { border-radius: var(--radius); font-weight: 800; cursor: pointer; }
 @media (max-width: 640px) { .public-header { grid-template-columns: 1fr auto; } .public-header .brand { justify-self: start; } .public-header .current-clock { grid-column: 1 / -1; } }
 .display-page .data-table { min-width: 0; font-size: clamp(.88rem, 1.8vw, 1.35rem); }
 .display-page .data-table th, .display-page .data-table td { padding: clamp(.35rem, .8vw, .8rem); }
+.display-page .data-table th { font-size: inherit; font-weight: 800; }
+.display-page[data-display-mode="auto"] .data-table { table-layout: fixed; }
+.display-page[data-display-mode="auto"] th:nth-child(-n+2) { width: 12%; }
+.display-page[data-display-mode="auto"] th:last-child { width: 19%; }
+.public-page-status { grid-column: 1 / -1; text-align: center; }
+.public-page-status > span:not([hidden]) { display: inline-block; margin-inline-start: 1rem; }
+.admin-grid > .public-display-settings { grid-column: 1 / -1; margin-bottom: 0; }
+.public-display-settings .form-stack { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; }
+.public-display-settings .form-actions { margin: 0; justify-content: start; }
+@media print {
+  .public-page-status { display: none; }
+  .display-page tbody tr[hidden] { display: table-row; }
+}
 .display-rank { color: var(--red); font-size: 1.5em; font-weight: 900; }
 .display-team { font-size: 1.5em; font-weight: 900; }
 

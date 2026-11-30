@@ -23,6 +23,31 @@ final class AdminService
         ];
     }
 
+    /** @return array{mode:string,seconds:int} */
+    public function publicDisplaySettings(): array
+    {
+        $stored = $this->pdo->query("SELECT setting_value FROM app_settings WHERE setting_key='public_display'")->fetchColumn();
+        $settings = json_decode((string) $stored, true);
+        $seconds = $settings['seconds'] ?? 4;
+        return [
+            'mode' => ($settings['mode'] ?? '') === 'auto' ? 'auto' : 'list',
+            'seconds' => is_int($seconds) && $seconds >= 1 && $seconds <= 300 ? $seconds : 4,
+        ];
+    }
+
+    public function savePublicDisplay(string $mode, string $seconds, int $userId, int $competitionId, string $ip): void
+    {
+        $interval = filter_var($seconds, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 300]]);
+        if ($interval === false || !in_array($mode, ['list', 'auto'], true)) {
+            throw new RuntimeException('Vyberte režim zobrazení a zadejte interval od 1 do 300 sekund.');
+        }
+
+        $settings = ['mode' => $mode, 'seconds' => $interval];
+        $query = $this->pdo->prepare("INSERT INTO app_settings (setting_key, setting_value) VALUES ('public_display', :value) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)");
+        $query->execute(['value' => json_encode($settings, JSON_THROW_ON_ERROR)]);
+        $this->audit->log($userId, $competitionId, 'system.public_display_saved', 'Nastavení veřejného pořadí bylo uloženo.', $settings, $ip);
+    }
+
     public function competitions(): array
     {
         return $this->pdo->query('SELECT id, competition_year, competition_date, locale, team_count, title_cs, title_en, is_active, created_at FROM competitions ORDER BY competition_year DESC')->fetchAll();

@@ -32,7 +32,9 @@ Celkové pořadí řadí týmy s platným časem podle výsledného času včetn
 
 ## Veřejná obrazovka
 
-Veřejné průběžné výsledky jsou dostupné bez přihlášení na adrese `/robo/public`; vede na ně také tlačítko z přihlašovací stránky. Adresa funguje se závěrečným lomítkem i bez něj. Obrazovka zobrazuje pořadí, číslo týmu, školu, soutěžící a výsledný čas a načítá aktuální data z `/robo/api/standings` každých 10 sekund. Je určená pro projektor, informační monitor nebo samostatný prohlížeč pro návštěvníky. Její horní lišta obsahuje pouze datum a čas, značku ROBO s rokem a jazykem a odkaz na přihlášení.
+Veřejné průběžné výsledky jsou dostupné bez přihlášení na adrese `/robo/public` i z přihlašovací stránky. Adresa funguje se závěrečným lomítkem i bez něj. Obrazovka zobrazuje pořadí, číslo týmu, školu, soutěžící a výsledný čas. Data i nastavení zobrazení se obnovují každých 10 sekund.
+
+Ve správě systému v kartě „Veřejné pořadí“ lze zvolit celý seznam nebo automatické střídání stránek pro projektor a informační monitor. Výchozí interval je 4 sekundy a lze jej nastavit v rozsahu 1 až 300 sekund. Počet řádků na stránku se přizpůsobuje výšce obrazovky. V záhlaví je číslo stránky a při více stránkách odpočet. Popisky lze změnit v části **Texty stránek (CZ/EN) → Veřejné pořadí** pomocí klíčů `page_number` a `page_countdown`. Při úpravě zachovejte zástupné hodnoty `{current}`, `{total}` a `{seconds}`.
 
 ## Správa soutěže
 
@@ -69,7 +71,7 @@ Správa systému obsahuje obrazovku Bezpečnost a audit s počty neúspěšných
 
 ## Vývoj
 
-Dne 28. 11. 2026 bylo v pracovním stromu `C:\GitHub\robo` upraveno rozložení pro tablet a počítač. Technická kontrola, obě dráhy a celkové pořadí přizpůsobují sloupce šířce obrazovky. Přihlášení a správa systému zabírají méně místa. Prohlížeč po aktualizaci dostane novou adresu CSS.
+Dne 30. 11. 2026 bylo v pracovním stromu `C:\GitHub\robo` doplněno automatické stránkování veřejného pořadí s nastavitelným intervalem a překlady záhlaví.
 
 ## Historie verzí
 

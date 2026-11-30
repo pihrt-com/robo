@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 - 2026-11-30
+
+- Správce může pro veřejné pořadí zvolit celý seznam nebo automatické střídání stránek v intervalu 1 až 300 sekund. Stránky se skládají podle dostupné výšky a záhlaví zobrazuje číslo stránky a odpočet.
+- Texty čísla stránky a odpočtu lze upravit v češtině i angličtině. Všechny názvy sloupců veřejného pořadí mají stejnou velikost a tučný řez.
+
 ## 0.6.2 - 2026-11-28
 
 - Technická kontrola, obě dráhy a obě tabulky celkového pořadí využívají dostupnou šířku a přizpůsobují sloupce bez vodorovného posouvání uvnitř rámečku.

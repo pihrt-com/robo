@@ -2,6 +2,7 @@ Options -Indexes
 
 RewriteEngine On
 RewriteRule ^assets/app-v062\.css$ public/assets/app.css [L]
+RewriteRule ^assets/app-v063\.(css|js)$ public/assets/app.$1 [L]
 RewriteRule ^assets/(.*)$ public/assets/$1 [L]
 RewriteRule ^public/?$ index.php [L,QSA]
 RewriteCond %{REQUEST_FILENAME} !-f

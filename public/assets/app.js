@@ -493,13 +493,120 @@
     body.replaceChildren(fragment);
   }
 
+  function setupPublicPagination(root) {
+    const body = root.querySelector(".data-table tbody");
+    const status = root.querySelector("[data-public-status]");
+    const pageLabel = status.querySelector("[data-public-page]");
+    const countdown = status.querySelector("[data-public-countdown]");
+    let pages = [];
+    let pageIndex = 0;
+    let deadline = 0;
+    let duration = 4000;
+    let frame = 0;
+
+    function updateStatus() {
+      const format = (element, values) => {
+        const text = element.dataset.template.replace(/\{(current|total|seconds)\}/g, (match, name) => values[name] ?? match);
+        if (element.textContent !== text) element.textContent = text;
+      };
+      format(pageLabel, { current: pageIndex + 1, total: pages.length });
+      countdown.hidden = pages.length < 2;
+      if (!countdown.hidden) format(countdown, { seconds: Math.max(0, Math.ceil((deadline - performance.now()) / 1000)) });
+    }
+
+    function showPage() {
+      const [start, end] = pages[pageIndex];
+      Array.from(body.rows).forEach((row, index) => { row.hidden = index < start || index >= end; });
+      updateStatus();
+    }
+
+    function measure() {
+      const rows = Array.from(body.rows);
+      rows.forEach(row => { row.hidden = false; });
+      const automatic = root.dataset.displayMode === "auto";
+      status.hidden = !automatic;
+      if (!automatic) {
+        pages = [];
+        pageIndex = 0;
+        deadline = 0;
+        return;
+      }
+      if (window.scrollY) window.scrollTo(0, 0);
+
+      // Measure at the same column widths used on each page, including wrapped cells.
+      const bottomPadding = parseFloat(getComputedStyle(root).paddingBottom);
+      const bodyTop = body.getBoundingClientRect().top + window.scrollY;
+      const available = document.documentElement.clientHeight - bodyTop - bottomPadding - 3;
+      pages = [];
+      let first = 0;
+      let height = 0;
+      rows.forEach((row, index) => {
+        const rowHeight = row.getBoundingClientRect().height;
+        if (index > first && height + rowHeight > available) {
+          pages.push([first, index]);
+          first = index;
+          height = 0;
+        }
+        height += rowHeight;
+      });
+      pages.push([first, rows.length]);
+      pageIndex = Math.min(pageIndex, pages.length - 1);
+      if (pages.length < 2) deadline = 0;
+      else if (!deadline) deadline = performance.now() + duration;
+      showPage();
+    }
+
+    function scheduleMeasure() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    }
+
+    function applySettings(settings) {
+      if (!settings || !["list", "auto"].includes(settings.mode)) return;
+      const seconds = Number(settings.seconds);
+      if (!Number.isInteger(seconds) || seconds < 1 || seconds > 300) return;
+      if (root.dataset.displayMode !== settings.mode) {
+        root.dataset.displayMode = settings.mode;
+        pageIndex = 0;
+        deadline = 0;
+      }
+      if (duration !== seconds * 1000) {
+        duration = seconds * 1000;
+        deadline = 0;
+      }
+    }
+
+    applySettings({ mode: root.dataset.displayMode, seconds: root.dataset.displaySeconds });
+    root.addEventListener("robo:public-rows-rendered", (event) => {
+      applySettings(event.detail);
+      scheduleMeasure();
+    });
+    window.addEventListener("resize", scheduleMeasure);
+    new ResizeObserver(scheduleMeasure).observe(root.querySelector(".public-header"));
+    document.fonts?.ready.then(scheduleMeasure);
+    window.setInterval(() => {
+      if (pages.length < 2) return;
+      if (performance.now() >= deadline) {
+        pageIndex = (pageIndex + 1) % pages.length;
+        deadline = performance.now() + duration;
+        showPage();
+      } else {
+        updateStatus();
+      }
+    }, 100);
+    measure();
+  }
+
   document.addEventListener("robo:data-refresh", (event) => {
     const root = event.target;
     const rows = event.detail?.rows;
     if (!Array.isArray(rows)) return;
     if (root.matches(".display-page")) {
       const publicBody = root.querySelector(".data-table tbody");
-      if (publicBody) renderPublicRows(publicBody, rows);
+      if (publicBody) {
+        renderPublicRows(publicBody, rows);
+        root.dispatchEvent(new CustomEvent("robo:public-rows-rendered", { detail: event.detail.public_display }));
+      }
       return;
     }
     if (root.dataset.page !== "standings") return;
@@ -507,6 +614,9 @@
     if (bodies[0]) renderQualificationRows(bodies[0], rows);
     if (bodies[1]) renderParticipantsRows(bodies[1], rows);
   });
+
+  const publicDisplay = document.querySelector("[data-public-pagination]");
+  if (publicDisplay) setupPublicPagination(publicDisplay);
 
   window.addEventListener("online", () => setConnectionStatus(true));
   window.addEventListener("offline", () => setConnectionStatus(false));

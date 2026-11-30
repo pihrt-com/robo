@@ -22,6 +22,8 @@ final class PageTextCatalog
                 ['title', 'Celkové pořadí', 'Overall ranking'], ['export_xls', 'Export XLS', 'Export XLS'], ['export_playoff', 'XLS pro Playoff', 'XLS for Playoff'], ['print_pdf', 'Tisk do PDF', 'Print to PDF'], ['team', 'Tým', 'Team'], ['checkpoints', 'Průjezdní body', 'Checkpoints'], ['finish', 'Cíl', 'Finish'], ['best_time', 'Nejlepší čas (ms)', 'Best time (ms)'], ['did_not_stop', 'Nezastavení', 'Did not stop'], ['technical', 'Technická', 'Technical'], ['total', 'Celkem (ms)', 'Total (ms)'], ['rank', 'Pořadí', 'Rank'], ['teams_contestants', 'Týmy a soutěžící', 'Teams and contestants'], ['school', 'Škola', 'School'], ['contestants', 'Soutěžící', 'Contestants'], ['help', 'Pořadí se obnovuje automaticky. Týmy s platným časem se řadí podle výsledného času včetně penalizací. Týmy bez času se řadí podle nejvzdálenějšího dosaženého průjezdního bodu a počtu jeho dosažení.', 'The ranking refreshes automatically. Teams with a valid time are ordered by final time including penalties. Teams without a time are ordered by their furthest checkpoint and the number of times they reached it.'],
             ]),
             ...self::page('public', 'Veřejné pořadí', '/public', [
+                ['page_number', 'Strana {current} z {total}', 'Page {current} of {total}'],
+                ['page_countdown', 'Další strana za {seconds} s', 'Next page in {seconds} s'],
                 ['title', 'ROBO {year} — Průběžné pořadí', 'ROBO {year} — Live standings'], ['rank', 'Pořadí', 'Rank'], ['team', 'Tým', 'Team'], ['school', 'Škola', 'School'], ['contestants', 'Soutěžící', 'Contestants'], ['best_time', 'Nejlepší čas', 'Best time'], ['login', 'Přihlášení', 'Sign in'],
             ]),
             ...self::page('login', 'Přihlášení', '/login', [

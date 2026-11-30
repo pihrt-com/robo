@@ -46,6 +46,13 @@ if ((int) $active['id'] !== $competitionId || (int) $active['team_count'] !== 16
     throw new RuntimeException('Active competition was not created correctly.');
 }
 $settings = new AdminService($pdo, new AuditLogger($pdo));
+if ($settings->publicDisplaySettings() !== ['mode' => 'list', 'seconds' => 4]) {
+    throw new RuntimeException('The default public view must remain a full list.');
+}
+$settings->savePublicDisplay('auto', '7', $adminId, $competitionId, '127.0.0.1');
+if ($settings->publicDisplaySettings() !== ['mode' => 'auto', 'seconds' => 7]) {
+    throw new RuntimeException('Public display preferences were not persisted.');
+}
 $settings->savePenalty($competitionId, 'technical', 'Technická kontrola', 'Technical control', 120, $adminId, '127.0.0.1');
 if ((int) $settings->penalties($competitionId)[0]['seconds_value'] !== 120) {
     throw new RuntimeException('Settings persistence failed.');

@@ -75,6 +75,15 @@ final class UiContractsTest
         $public = self::render('public-display', ['locale' => 'en', 'year' => '2026', 'rows' => [], 'labels' => ['title' => 'ROBO {year} — Live standings', 'rank' => 'Rank', 'team' => 'Team', 'school' => 'School', 'contestants' => 'Contestants', 'best_time' => 'Best time']]);
         self::assert(str_contains($public, 'ROBO 2026 — Live standings') && str_contains($public, '>Best time</th>'), 'Public standings must render its English catalog labels.');
         self::assert(str_contains($public, 'class="public-header"') && str_contains($public, 'href="/robo/login"') && str_contains($public, 'favicon.svg'), 'Public standings must keep only its compact public header, login link and ROBO favicon.');
+        $projected = self::render('public-display', [
+            'publicDisplayEnabled' => true, 'publicDisplay' => ['mode' => 'auto', 'seconds' => 7],
+            'locale' => 'en', 'rows' => [], 'labels' => ['page_number' => 'Screen {current}/{total}'],
+        ]);
+        self::assert(str_contains($projected, 'data-display-mode="auto" data-display-seconds="7"')
+            && str_contains($projected, 'data-public-pagination')
+            && str_contains($projected, 'data-template="Screen {current}/{total}"')
+            && str_contains($projected, 'Next page in {seconds} s'), 'Public pagination must receive its saved settings and localized templates.');
+        self::assert(!str_contains($public, 'data-public-pagination'), 'Print standings must not enable automatic pagination.');
 
         $login = self::render('login-v045', ['locale' => 'en', 'year' => '2026', 'labels' => ['title' => 'ROBO — Sign in', 'heading' => 'Sign in to the system', 'username' => 'Username', 'password' => 'Password', 'show_password' => 'Show password', 'submit' => 'Sign in', 'help_aria' => 'Sign-in help', 'help_title' => 'Sign in', 'help' => 'Enter your assigned username and password.', 'close' => 'Close'], 'error' => null]);
         self::assert(str_contains($login, '<small>2026 EN</small>') && str_contains($login, '>Sign in to the system</h2>') && str_contains($login, 'Enter your assigned username and password.'), 'Login screen must render English labels, help and the EN locale marker.');
